@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
+
+from homeassistant.helpers.device_registry import DeviceInfo
 
 from .const import DOMAIN
 
@@ -15,12 +17,12 @@ def light_unique_id(entry_id: str, entity_id: str, suffix: str) -> str:
     return f"{entry_id}_{entity_id.replace('.', '_')}_{suffix}"
 
 
-def light_device_info(entry_id: str, entity_id: str) -> dict[str, Any]:
+def light_device_info(entry_id: str, entity_id: str) -> DeviceInfo:
     """Return device metadata for one Dimsome-controlled light."""
-    return {
-        "identifiers": {(DOMAIN, entry_id, entity_id)},
-        "name": entity_id,
-    }
+    return DeviceInfo(
+        identifiers={(DOMAIN, entry_id, entity_id)},
+        name=entity_id,
+    )
 
 
 def enabled_switch_unique_id(
